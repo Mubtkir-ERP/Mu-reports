@@ -1,3 +1,21 @@
+<!-- MUBTKIR-UNIFIED-README-START -->
+## تقارير مبتكر المخصصة | Mu Reports
+
+مجموعة تقارير مالية وتشغيلية مخصصة لتسهيل متابعة الأداء والمبيعات والمخزون في ERPNext.
+* **الفئة المستهدفة:** الشركات والمؤسسات الباحثة عن تقارير إدارية ومالية سريعة وواضحة.
+
+Custom financial and operational reports suite tailored for ERPNext.
+* **Target Audience:** Businesses and management teams needing enhanced ERPNext reporting.
+
+### تواصل معنا | Contact & Sales — [مبتكر للأنظمة السحابية | Mubtkir ERP](https://mubtkir.com)
+
+* 🌐 **الموقع الرسمي | Website:** [Mubtkir ERP — حلول ERPNext السحابية](https://mubtkir.com)
+* 📧 **البريد الإلكتروني | Email:** [sales@mubtkir.com](mailto:sales@mubtkir.com)
+* 📱 **الجوال | Mobile:** [+966547706865](tel:+966547706865)
+* 💬 **واتساب | WhatsApp:** [+966126810486](https://wa.me/966126810486)
+
+<!-- MUBTKIR-UNIFIED-README-END -->
+
 ### Mu Reports
 
 Mu Reports
