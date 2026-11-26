@@ -234,5 +234,80 @@ class TestShiftSalesReport(unittest.TestCase):
             )
 
 
+class TestPosWorkspacePatch(unittest.TestCase):
+    def test_replaces_sales_analytics_only_in_pos_workspace(self):
+        class _Dict(dict):
+            __getattr__ = dict.get
+            __setattr__ = dict.__setitem__
+
+        saved_docs = []
+
+        class FakeWorkspace(_Dict):
+            def __init__(self, **kw):
+                super().__init__(**kw)
+                self.flags = _Dict()
+
+            def append(self, table, row):
+                self.setdefault(table, []).append(_Dict(row))
+
+            def save(self, ignore_permissions=False):
+                saved_docs.append(self)
+
+        pos_ws = FakeWorkspace(
+            name="Retail",
+            title="POS",
+            label="POS",
+            shortcuts=[
+                _Dict(type="DocType", link_to="POS Invoice", label="POS Invoice"),
+                _Dict(type="Report", link_to="Sales Analytics", label="Sales Analytics"),
+            ],
+            content=json.dumps(
+                [
+                    {"id": "1", "type": "shortcut", "data": {"shortcut_name": "POS Invoice", "col": 3}},
+                    {"id": "2", "type": "shortcut", "data": {"shortcut_name": "Sales Analytics", "col": 3}},
+                ]
+            ),
+        )
+        selling_ws = FakeWorkspace(
+            name="Selling",
+            title="Selling",
+            label="Selling",
+            shortcuts=[
+                _Dict(type="Report", link_to="Sales Analytics", label="Sales Analytics"),
+            ],
+            content=json.dumps(
+                [
+                    {"id": "3", "type": "shortcut", "data": {"shortcut_name": "Sales Analytics", "col": 3}},
+                ]
+            ),
+        )
+        docs = {"Retail": pos_ws, "Selling": selling_ws}
+
+        frappe_mod = types.ModuleType("frappe")
+        frappe_mod._dict = _Dict
+        frappe_mod.generate_hash = lambda length=10: "abcd123456"[:length]
+        frappe_mod.db = _Dict(exists=lambda dt, name: dt == "Report" and name == "Shift Sales")
+        frappe_mod.get_all = lambda dt, fields=None: [
+            {"name": "Retail", "title": "POS", "label": "POS"},
+            {"name": "Selling", "title": "Selling", "label": "Selling"},
+        ]
+        frappe_mod.get_doc = lambda dt, name: docs[name]
+        sys.modules["frappe"] = frappe_mod
+
+        from mu_reports.patches import replace_sales_analytics_in_pos_workspace
+
+        importlib.reload(replace_sales_analytics_in_pos_workspace)
+        replace_sales_analytics_in_pos_workspace.execute()
+
+        self.assertEqual(len(saved_docs), 1)
+        self.assertEqual(saved_docs[0].name, "Retail")
+        self.assertEqual(pos_ws.shortcuts[1].link_to, "Shift Sales")
+        self.assertEqual(pos_ws.shortcuts[1].label, "Shift Sales")
+
+        content_blocks = json.loads(pos_ws.content)
+        self.assertEqual(content_blocks[1]["data"]["shortcut_name"], "Shift Sales")
+        self.assertEqual(selling_ws.shortcuts[0].link_to, "Sales Analytics")
+
+
 if __name__ == "__main__":
     unittest.main()
