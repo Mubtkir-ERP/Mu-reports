@@ -1,0 +1,122 @@
+{
+ "add_total_row": 1,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-11-26 15:30:00.000000",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "mandatory": 1,
+   "options": "Company",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "period_preset",
+   "fieldtype": "Select",
+   "label": "Period",
+   "mandatory": 0,
+   "options": "\nDaily\nWeekly",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "mandatory": 1,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "mandatory": 1,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "from_time",
+   "fieldtype": "Time",
+   "label": "From Time",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "to_time",
+   "fieldtype": "Time",
+   "label": "To Time",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "pos_profile",
+   "fieldtype": "Link",
+   "label": "POS Profile",
+   "mandatory": 0,
+   "options": "POS Profile",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "doc_type",
+   "fieldtype": "Select",
+   "label": "Order Type",
+   "mandatory": 1,
+   "options": "Sales Invoice\nSales Order\nDelivery Note",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "tree_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "mandatory": 1,
+   "options": "Item\nItem Group\nCustomer\nCustomer Group\nCost Center\nProject\nTerritory",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "entity",
+   "fieldtype": "Dynamic Link",
+   "label": "Select Entity",
+   "mandatory": 0,
+   "options": "tree_type",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Select Item",
+   "mandatory": 0,
+   "options": "Item",
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-11-26 15:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Mu Reports",
+ "name": "Shift Sales",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Sales Invoice",
+ "report_name": "Shift Sales",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Sales User"
+  }
+ ],
+ "timeout": 0
+}

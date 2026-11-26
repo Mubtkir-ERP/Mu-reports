@@ -277,3 +277,18 @@ Vouchers Entry,قيد سندات
 Warnings,تنبيهات
 Wire Transfer,حوالة مصرفية
 Zero-rated purchases,المشتريات الصفرية
+
+Company is required,الشركة مطلوبة
+Daily,يومي
+From Date and To Date are required,تاريخ البداية والنهاية مطلوبان
+From Date cannot be greater than To Date,تاريخ البداية لا يمكن أن يكون أكبر من تاريخ النهاية
+Item Group,التصنيف
+Order Type,نوع الطلب
+Period,الفترة
+Qty,الكمية
+Sales Order,طلب المبيعات
+Select Entity,اختيار الكيان
+Select Item,اختار المنتج
+Shift Sales,مبيعات الوردية
+Unspecified,غير محدد
+Weekly,أسبوعي
