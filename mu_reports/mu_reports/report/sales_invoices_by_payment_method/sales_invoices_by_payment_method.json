@@ -46,6 +46,14 @@
    "wildcard_filter": 0
   },
   {
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Link",
+   "label": "Mode of Payment",
+   "mandatory": 0,
+   "options": "Mode of Payment",
+   "wildcard_filter": 0
+  },
+  {
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
@@ -57,14 +65,14 @@
  "idx": 0,
  "is_standard": "Yes",
  "letter_head": null,
- "modified": "2026-06-04 00:00:00.000000",
+ "modified": "2026-12-27 13:40:00.000000",
  "modified_by": "Administrator",
  "module": "Mu Reports",
- "name": "Sales Invoice with Payment",
+ "name": "Sales Invoices by Payment Method",
  "owner": "Administrator",
  "prepared_report": 0,
  "ref_doctype": "Sales Invoice",
- "report_name": "Sales Invoice with Payment",
+ "report_name": "Sales Invoices by Payment Method",
  "report_type": "Script Report",
  "roles": [
   {

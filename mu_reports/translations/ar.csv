@@ -193,7 +193,7 @@ Review warnings:,تنبيهات المراجعة:
 Row Type,نوع الصف
 Sales,المبيعات
 Sales Invoice,فاتورة مبيعات
-Sales Invoice with Payment,فواتير المبيعات مع السداد
+Sales Invoices by Payment Method,فواتير المبيعات حسب طريقة الدفع
 Sales Invoices,فواتير المبيعات
 Sales Person,مندوب المبيعات
 Sales Person is mandatory,مندوب المبيعات إلزامي

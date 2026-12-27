@@ -48,14 +48,18 @@ def get_payment_mode_fieldname(mode_of_payment, used_keys):
 def get_payment_modes(filters):
     """
     إرجاع قائمة طرق الدفع كـ list of dicts: {mode, fieldname}.
-    إذا تم اختيار بروفايل نقاط بيع، تُعرض فقط طرق الدفع الخاصة به.
+    إذا تم اختيار طريقة دفع محددة، يُعرض عمودها فقط.
+    وإذا تم اختيار بروفايل نقاط بيع، تُعرض طرق الدفع الخاصة به.
     """
     used_keys = {}
     modes = []
 
+    selected_mode = filters.get("mode_of_payment")
     pos_profile = filters.get("pos_profile")
 
-    if pos_profile:
+    if selected_mode and not pos_profile:
+        rows = [[selected_mode]]
+    elif pos_profile:
         # طرق الدفع المعرّفة داخل بروفايل نقاط البيع نفسه
         rows = frappe.db.sql(
             """
@@ -64,18 +68,25 @@ def get_payment_modes(filters):
             WHERE parent = %(pos_profile)s
               AND parenttype = 'POS Profile'
               AND mode_of_payment IS NOT NULL
+              AND mode_of_payment != ''
             ORDER BY mode_of_payment
             """,
             {"pos_profile": pos_profile},
             as_list=1,
         )
     else:
+        # عرض جميع طرق الدفع المفعّلة (بما فيها الجديدة غير المستخدمة بعد) بالإضافة إلى المستخدمة سابقاً في الفواتير
         rows = frappe.db.sql(
             """
+            SELECT mop.name AS mode_of_payment
+            FROM `tabMode of Payment` mop
+            WHERE mop.enabled = 1
+            UNION
             SELECT DISTINCT sip.mode_of_payment
             FROM `tabSales Invoice Payment` sip
             WHERE sip.mode_of_payment IS NOT NULL
-            ORDER BY sip.mode_of_payment
+              AND sip.mode_of_payment != ''
+            ORDER BY mode_of_payment
             """,
             as_list=1,
         )
@@ -83,6 +94,8 @@ def get_payment_modes(filters):
     for row in rows:
         mode = row[0]
         if not mode:
+            continue
+        if selected_mode and mode != selected_mode:
             continue
         fieldname = get_payment_mode_fieldname(mode, used_keys)
         modes.append({"mode": mode, "fieldname": fieldname})
@@ -393,6 +406,16 @@ def get_conditions(filters):
         conditions.append("si.company = %(company)s")
     if filters.get("pos_profile"):
         conditions.append("si.pos_profile = %(pos_profile)s")
+    if filters.get("mode_of_payment"):
+        conditions.append(
+            """EXISTS (
+                SELECT 1
+                FROM `tabSales Invoice Payment` sip_filter
+                WHERE sip_filter.parent = si.name
+                  AND sip_filter.mode_of_payment = %(mode_of_payment)s
+                  AND sip_filter.amount != 0
+            )"""
+        )
     if filters.get("status"):
         conditions.append("si.status = %(status)s")
 

@@ -1,7 +1,7 @@
 // Copyright (c) 2025, Youssef Restom and contributors
 // For license information, please see license.txt
 
-frappe.query_reports["Sales Invoice with Payment"] = {
+frappe.query_reports["Sales Invoices by Payment Method"] = {
 	filters: [
 		{
 			fieldname: "company",
@@ -58,6 +58,13 @@ frappe.query_reports["Sales Invoice with Payment"] = {
 					return { filters: { company: company } };
 				}
 			},
+		},
+		{
+			fieldname: "mode_of_payment",
+			label: __("Mode of Payment"),
+			fieldtype: "Link",
+			options: "Mode of Payment",
+			reqd: 0,
 		},
 		{
 			fieldname: "status",
